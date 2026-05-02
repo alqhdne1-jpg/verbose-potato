@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>ZERO FLIX | NEON EDITION</title>
+    <style>
+        :root { --black: #0a0a0a; --red-neon: #ff0000; --purple-neon: #bc13fe; --yellow-neon: #fefe33; --green-neon: #39ff14; }
+        
+        body { background-color: var(--black); color: white; font-family: 'Arial', sans-serif; margin: 0; overflow-x: hidden; }
+
+        /* الهيدر */
+        .navbar { padding: 20px 4%; background: #000; border-bottom: 1px solid #222; text-align: center; }
+        .logo { color: #e50914; font-size: 2rem; font-weight: bold; text-shadow: 0 0 10px #ff0000; }
+
+        /* شبكة الأرقام النيون */
+        .neon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 30px;
+            padding: 50px 10%;
+        }
+
+        .neon-card {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            font-weight: 900;
+            border: 4px solid white;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: 0.4s;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* تأثيرات الألوان النيون */
+        .neon-red { color: var(--red-neon); border-color: var(--red-neon); box-shadow: 0 0 15px var(--red-neon), inset 0 0 10px var(--red-neon); }
+        .neon-purple { color: var(--purple-neon); border-color: var(--purple-neon); box-shadow: 0 0 15px var(--purple-neon), inset 0 0 10px var(--purple-neon); }
+        .neon-yellow { color: var(--yellow-neon); border-color: var(--yellow-neon); box-shadow: 0 0 15px var(--yellow-neon), inset 0 0 10px var(--yellow-neon); }
+        .neon-green { color: var(--green-neon); border-color: var(--green-neon); box-shadow: 0 0 15px var(--green-neon), inset 0 0 10px var(--green-neon); }
+
+        .neon-card:hover { transform: scale(1.15) rotate(2deg); }
+
+        /* مشغل الفيديو */
+        #video-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 2000; }
+        iframe { width: 80%; height: 80%; margin: 5% auto; display: block; border: 2px solid white; }
+        .close { position: absolute; top: 20px; right: 40px; font-size: 40px; cursor: pointer; color: white; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar"><div class="logo">ZERO-FLIX NEON</div></nav>
+
+<div class="neon-grid">
+    <!-- رقم 3 - أحمر -->
+    <!-- الرابط يوضع مكان: 'رابط_فيلم_3' -->
+    <div class="neon-card neon-red" onclick="openMovie('https://stardima-82.cartoon.com.im/tvshow/69ea55bc2201e/play/89312')">3</div>
+
+    <!-- رقم 4 - بنفسجي -->
+    <div class="neon-card neon-purple" onclick="openMovie('https://stardima-82.cartoon.com.im/tvshow/69ea55bc2201e/play/89313')">4</div>
+
+    <!-- رقم 5 - أصفر -->
+    <div class="neon-card neon-yellow" onclick="openMovie('https://stardima-82.cartoon.com.im/tvshow/69ea55bc2201e/play/89314')">5</div>
+
+    <!-- رقم 6 - أخضر -->
+    <div class="neon-card neon-green" onclick="openMovie('https://strema.top/hls/MWRGWGI5YlJuWHBzeVBFTkRMTm5QRHhrVlZWclp5dFJKVk1BS2xUQi9QY2hLWTJyR0Rta3RnS3NuQkFlU0tTMGdTUjdHT3J4QzVKeDJmR0ZpdXpvV0E9PQ,,/master.m3u8?gt=VmxWRW02NEQ1U2dHODk1dkJqUERYWk9wdUgwcXZvR0tQWGR3NGtLRlVmWE4yd3kxSjFtQTdqdTdCRXg0L3l5aW8vMGdnUHBKaGpidnZIM0Fhd0RoQThvNURmS09tOHZXM200VU0yZHBKRjZodGdEaWJhRS9Bb1ErUDJaVUhIWGo,')">6</div>
+
+    <!-- رقم 7 - أحمر -->
+    <div class="neon-card neon-red" onclick="openMovie('https://strema.top/hls/SFBzM00wbTk3S3FzY3pXREZXQmZwTGs5NTZsNXRrTkU0cU11dmt5U2h6Y1ZlZGJvVkI2NjhwWUJRYllXSjJqZUE5VEFKWUxoU21wMWtsc1RpOTFjS2c9PQ,,/master.m3u8?gt=VmxWRW02NEQ1U2dHODk1dkJqUERYWk9wdUgwcXZvR0tQWGR3NGtLRlVmWE4yd3kxSjFtQTdqdTdCRXg0L3l5aW8vMGdnUHBKaGpidnZIM0Fhd0RoQThvNURmS09tOHZXM200VU0yZHBKRjZodGdEaWJhRS9Bb1ErUDJaVUhIWGo,')">7</div>
+
+    <!-- رقم 8 - بنفسجي -->
+    <div class="neon-card neon-purple" onclick="openMovie('https://strema.top/hls/bWxUbUROTGRNVzJqYnBiSWVkeDJ4cHljbExMSXlIRVpSRVZqVWttS3Z2SUNxSm4yc1ZrV2RNcWhkNTVYUmVuN3hIOGdnS3ZUZzBST0F5cDMwNzJGV1E9PQ,,/master.m3u8?gt=VmxWRW02NEQ1U2dHODk1dkJqUERYWk9wdUgwcXZvR0tQWGR3NGtLRlVmWE4yd3kxSjFtQTdqdTdCRXg0L3l5aW8vMGdnUHBKaGpidnZIM0Fhd0RoQThvNURmS09tOHZXM200VU0yZHBKRjZodGdEaWJhRS9Bb1ErUDJaVUhIWGo,')">8</div>
+
+    <!-- رقم 9 - أصفر -->
+    <div class="neon-card neon-yellow" onclick="openMovie('https://strema.top/hls/WkJ0Q2JCMGkyZGszdFJtOTJKSmlIai9LS0s1SExvSVJJdzcrZjlyM1ZpRkVPeWdSWVlzZ0xWdkpHZ3NpVHZYb09kMXpLQXN5MTVvMi9TVDNmTVJEUFE9PQ,,/master.m3u8?gt=VmxWRW02NEQ1U2dHODk1dkJqUERYWk9wdUgwcXZvR0tQWGR3NGtLRlVmWE4yd3kxSjFtQTdqdTdCRXg0L3l5aW8vMGdnUHBKaGpidnZIM0Fhd0RoQThvNURmS09tOHZXM200VU0yZHBKRjZodGdEaWJhRS9Bb1ErUDJaVUhIWGo,')">9</div>
+
+    <!-- رقم 10 - أخضر -->
+    <div class="neon-card neon-green" onclick="openMovie('https://strema.top/hls/aEFKbzNHZlkzU1l4Z1ZxSG5YcENML012STNFcDdBT2x1MzROWU5LUm9kOUo5YSt3SW9xdXNsVUhtaFduMUdPSEpHaFNBQWkvVlF5M3NnMUNnU2JpM0E9PQ,,/master.m3u8?gt=VmxWRW02NEQ1U2dHODk1dkJqUERYWk9wdUgwcXZvR0tQWGR3NGtLRlVmWE4yd3kxSjFtQTdqdTdCRXg0L3l5aW8vMGdnUHBKaGpidnZIM0Fhd0RoQThvNURmS09tOHZXM200VU0yZHBKRjZodGdEaWJhRS9Bb1ErUDJaVUhIWGo,')">10</div>
+</div>
+
+<div id="video-modal">
+    <span class="close" onclick="closeMovie()">&times;</span>
+    <iframe id="video-frame" src="" allowfullscreen></iframe>
+</div>
+
+<script>
+    function openMovie(url) {
+        if(url === 'رابط_فيلم_3' || url.includes('رابط_')) {
+            alert("يا بلاك، لم تضع رابط الفيلم في الكود بعد!");
+        } else {
+            document.getElementById('video-modal').style.display = 'block';
+            document.getElementById('video-frame').src = url;
+        }
+    }
+    function closeMovie() {
+        document.getElementById('video-modal').style.display = 'none';
+        document.getElementById('video-frame').src = '';
+    }
+</script>
+
+</body>
+</html>
